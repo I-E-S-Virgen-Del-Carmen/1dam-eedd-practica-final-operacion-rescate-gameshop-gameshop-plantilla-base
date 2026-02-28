@@ -1,21 +1,35 @@
 package com.gameshop;
+import java.util.logging.Logger;
 
 public class GestorInventario {
+    static Logger logger = Logger.getLogger(GestorInventario.class.getName());
+    public static final int STOCK_MINIMO = 5;
 
-    public void p(String[] n, int[] c) {
-        int t = 0;
+    public void gestionarInventario(String[] nombreJuego, int[] cantidad) {
+        int total = 0;
 
-        // BUG LÓGICO: El '- 1' hace que el último elemento (Halo) se ignore por completo.
-        for (int i = 0; i < n.length - 1; i++) {
-            System.out.println("Revisando stock de: " + n[i]);
+        for (int i = 0; i < nombreJuego.length; i++) {
+            comprobarNombre("Revisando stock de: " + nombreJuego[i]);
 
-            // CODE SMELL: Magic Number (5)
-            if (c[i] <= 5) {
-                System.out.println("¡ALERTA! Pedir más copias de " + n[i]);
-            }
+            comprobarStock(nombreJuego, cantidad, i);
 
-            t = t + c[i];
+            total = getTotal(total, cantidad[i]);
         }
-        System.out.println("Total de juegos en el almacén: " + t);
+        comprobarNombre("Total de juegos en el almacén: " + total);
+    }
+
+    private static int getTotal(int total, int cantidad) {
+        total = total + cantidad;
+        return total;
+    }
+
+    private static void comprobarNombre(String nombreJuego) {
+        logger.info(nombreJuego);
+    }
+
+    private static void comprobarStock(String[] nombreJuego, int[] cantidad, int i) {
+        if (cantidad[i] <= STOCK_MINIMO) {
+            comprobarNombre("¡ALERTA! Pedir más copias de " + nombreJuego[i]);
+        }
     }
 }
